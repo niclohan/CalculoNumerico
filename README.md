@@ -1,0 +1,112 @@
+# Cálculo Numérico — Unifesp 2026/2
+
+Repositório com todo o material que produzi na disciplina de **Cálculo Numérico** (Prof.ª Raquel Jahara Lobosco):
+as atividades em notebooks do Google Colab, um **stencil de comandos básicos em Python**, a minha
+**literatura matemática** e os GIFs que fizemos para visualizar os métodos.
+
+<p align="center">
+  <img src="assets/gifs/interpolacao.gif" width="48%" alt="Polinômio interpolador ganhando grau a cada novo ponto">
+  <img src="assets/gifs/newton.gif" width="48%" alt="Método de Newton: retas tangentes se aproximando da raiz">
+</p>
+
+**Autor:** Nichollas Lohan · Algumas atividades foram feitas em grupo com Livia Kaori Shiba e Bruno de Carvalho (indicado em cada notebook).
+
+---
+
+## Sumário
+
+1. [Como usar este repositório (Colab)](#1-como-usar-este-repositório-colab)
+2. [Stencil — comandos básicos em Python](#2-stencil--comandos-básicos-em-python)
+3. [Minha literatura matemática](#3-minha-literatura-matemática)
+4. [Atividades](#4-atividades)
+5. [Galeria: o curso em GIFs](#5-galeria-o-curso-em-gifs)
+6. [Estrutura de pastas](#6-estrutura-de-pastas)
+
+---
+
+## 1. Como usar este repositório (Colab)
+
+Todos os notebooks rodam no **Google Colab**, sem instalar nada: clique no selo
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](#4-atividades) de qualquer atividade.
+
+<p align="center"><img src="assets/gifs/colab_guia.gif" width="640" alt="Guia em 5 passos: abrir no Colab, executar tudo, alterar parâmetros e salvar"></p>
+
+| Passo | O que fazer |
+|---|---|
+| 1 | Clique em **Open in Colab** (abre uma cópia sua; o repositório não é alterado). |
+| 2 | **Ambiente de execução → Executar tudo** (`Ctrl+F9`). Ou `Shift+Enter` célula por célula. |
+| 3 | Altere os dados/funções nas células de parâmetros e rode de novo para explorar. |
+| 4 | GIFs, tabelas e CSVs gerados aparecem no **painel de arquivos** (ícone de pasta) para baixar. |
+| 5 | Para guardar suas alterações: **Arquivo → Salvar uma cópia no Drive**. |
+
+Para rodar localmente: `pip install numpy matplotlib pandas pillow jupyter` e `jupyter notebook`.
+A Atividade 05 também usa [Manim](https://www.manim.community/) (o próprio notebook instala).
+
+## 2. Stencil — comandos básicos em Python
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/stencil/stencil_comandos_basicos_python.ipynb)
+&nbsp;[`stencil/stencil_comandos_basicos_python.ipynb`](stencil/stencil_comandos_basicos_python.ipynb)
+
+Folha de consulta para abrir ao lado de qualquer atividade. Cada seção tem o comando mínimo, um
+exemplo que roda e onde ele aparece na disciplina:
+
+variáveis e `print` formatado · operadores e `math` · listas/tuplas/dicionários · `if` (critérios de parada) ·
+`for`/`while` (métodos iterativos) · funções e `lambda` · **NumPy** (vetores, matrizes, `linalg.solve`, polinômios) ·
+**ponto flutuante** (épsilon da máquina, truncamento × arredondamento, erros) · **Matplotlib** (inclusive escala log) ·
+**Pandas** (tabelas de iterações) · **GIFs** com `FuncAnimation` · bisseção completa em poucas linhas ·
+erros comuns e atalhos do Colab.
+
+## 3. Minha literatura matemática
+
+📖 [`literatura/README.md`](literatura/README.md) — **O Fenômeno de Runge**
+
+<img src="assets/gifs/runge.gif" width="640" alt="Fenômeno de Runge: nós igualmente espaçados × nós de Chebyshev">
+
+Por que aumentar o número de pontos pode *piorar* a interpolação? O texto parte do artigo de Runge (1901)
+e dos capítulos de interpolação de Burden & Faires e Ruggiero & Lopes, explica a fórmula do erro,
+mostra a solução com **nós de Chebyshev** e reproduz os números em Python
+(grau 20: erro 59,8 com nós uniformes × 0,015 com Chebyshev).
+
+## 4. Atividades
+
+| # | Tema | Conteúdo | Notebook |
+|:-:|---|---|---|
+| 01 | **Erros, truncamento e arredondamento** | Erro absoluto/relativo, medidas de pressão arterial, vazão de Hagen–Poiseuille, GIF da sensibilidade ao raio | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/01_erros_e_arredondamento/Atividade1_CN.ipynb) [pasta](atividades/01_erros_e_arredondamento/) |
+| 02 | **Estabilidade e overflow** | Esquema explícito para escoamento de Couette, condição de estabilidade, `float32` × `float64`, refinamento de malha | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/02_estabilidade_e_overflow/Atividade2_CN.ipynb) [pasta](atividades/02_estabilidade_e_overflow/) |
+| 03 | **Zeros de funções** | Bisseção, Newton e Secante, critérios de parada, tabela comparativa, casos de falha (ciclo do Newton), GIFs | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/03_raizes_bissecao_newton_secante/atividade_3.ipynb) [pasta](atividades/03_raizes_bissecao_newton_secante/) |
+| 04 | **Sistemas lineares** | Lista de exercícios: eliminação de Gauss à mão e implementação numérica | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/04_sistemas_lineares/atividade_5_sistemas_lineares.ipynb) [pasta](atividades/04_sistemas_lineares/) |
+| 05 | **Eliminação de Gauss animada** | Triangularização + substituição regressiva passo a passo, animação com Manim | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/05_eliminacao_de_gauss_animacao/gauss_eliminacao.ipynb) [pasta](atividades/05_eliminacao_de_gauss_animacao/) |
+| 06 | **Gauss–Seidel** | Método iterativo, tabela de iterações, gráficos de convergência, dominância diagonal (+ PDF entregue) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/06_gauss_seidel/10_Gauss_Seidel.ipynb) [pasta](atividades/06_gauss_seidel/) |
+| 07 | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/07_interpolacao_polinomial/Interpolacao_Polinomial_Nichollas_Lohan.ipynb) [pasta](atividades/07_interpolacao_polinomial/) |
+
+## 5. Galeria: o curso em GIFs
+
+| | |
+|:-:|:-:|
+| <img src="assets/gifs/atv1_erros.gif" width="100%"><br>**01** · Erro relativo da vazão ao variar o raio | <img src="assets/gifs/bissecao.gif" width="100%"><br>**03** · Bisseção: o intervalo encolhendo |
+| <img src="assets/gifs/newton.gif" width="100%"><br>**03** · Newton: tangentes até a raiz | <img src="assets/gifs/secante.gif" width="100%"><br>**03** · Secante: retas por dois pontos |
+| <img src="assets/gifs/newton_ciclo.gif" width="100%"><br>**03** · Quando o Newton falha: ciclo 0 → 1 → 0 | <img src="assets/gifs/gauss_seidel.gif" width="100%"><br>**06** · Gauss–Seidel convergindo para (1, 2, −1) |
+| <img src="assets/gifs/interpolacao.gif" width="100%"><br>**07** · Cada novo nó sobe o grau do polinômio | <img src="assets/gifs/runge.gif" width="100%"><br>**Literatura** · Fenômeno de Runge |
+
+Os GIFs das atividades 01 e 03 foram gerados dentro dos próprios notebooks; os demais por
+[`assets/gerar_gifs.py`](assets/gerar_gifs.py) (`python assets/gerar_gifs.py`).
+
+## 6. Estrutura de pastas
+
+```
+CalculoNumerico/
+├── README.md                     ← você está aqui
+├── stencil/                      ← comandos básicos em Python (folha de consulta)
+├── literatura/                   ← minha literatura matemática: Fenômeno de Runge
+├── atividades/
+│   ├── 01_erros_e_arredondamento/
+│   ├── 02_estabilidade_e_overflow/
+│   ├── 03_raizes_bissecao_newton_secante/
+│   ├── 04_sistemas_lineares/
+│   ├── 05_eliminacao_de_gauss_animacao/
+│   ├── 06_gauss_seidel/
+│   └── 07_interpolacao_polinomial/
+└── assets/
+    ├── gerar_gifs.py             ← script que gera os GIFs novos
+    └── gifs/
+```
