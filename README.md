@@ -58,14 +58,16 @@ erros comuns e atalhos do Colab.
 
 ## 3. Minha literatura matemática
 
-📖 [`literatura/README.md`](literatura/README.md) — **O Fenômeno de Runge**
+📖 [`literatura/README.md`](literatura/README.md) — ***O Problema dos Três Corpos*, de Liu Cixin**
 
-<img src="assets/gifs/runge.gif" width="640" alt="Fenômeno de Runge: nós igualmente espaçados × nós de Chebyshev">
+<img src="assets/gifs/tres_corpos.gif" width="760" alt="Órbita estável em oito ao lado de duas simulações caóticas que começam quase iguais e divergem">
 
-Por que aumentar o número de pontos pode *piorar* a interpolação? O texto parte do artigo de Runge (1901)
-e dos capítulos de interpolação de Burden & Faires e Ruggiero & Lopes, explica a fórmula do erro,
-mostra a solução com **nós de Chebyshev** e reproduz os números em Python
-(grau 20: erro 59,8 com nós uniformes × 0,015 com Chebyshev).
+No livro de ficção científica, uma civilização num planeta com três sóis tenta prever o movimento
+deles, chegando a montar um "computador" feito de milhões de soldados. O texto mostra que o
+drama tem base matemática real: o problema dos três corpos não tem fórmula fechada e só se resolve
+numericamente (**Euler × RK4**, escolha do passo $h$). Além disso, é **caótico**: simulando em
+Python, cada ganho de 1000× na precisão inicial rende só ~5 a 8 unidades de tempo de previsão.
+O texto liga o livro aos erros de arredondamento, à estabilidade e aos métodos iterativos vistos no curso.
 
 ## 4. Atividades
 
@@ -86,7 +88,8 @@ mostra a solução com **nós de Chebyshev** e reproduz os números em Python
 | <img src="assets/gifs/atv1_erros.gif" width="100%"><br>**01** · Erro relativo da vazão ao variar o raio | <img src="assets/gifs/bissecao.gif" width="100%"><br>**03** · Bisseção: o intervalo encolhendo |
 | <img src="assets/gifs/newton.gif" width="100%"><br>**03** · Newton: tangentes até a raiz | <img src="assets/gifs/secante.gif" width="100%"><br>**03** · Secante: retas por dois pontos |
 | <img src="assets/gifs/newton_ciclo.gif" width="100%"><br>**03** · Quando o Newton falha: ciclo 0 → 1 → 0 | <img src="assets/gifs/gauss_seidel.gif" width="100%"><br>**06** · Gauss–Seidel convergindo para (1, 2, −1) |
-| <img src="assets/gifs/interpolacao.gif" width="100%"><br>**07** · Cada novo nó sobe o grau do polinômio | <img src="assets/gifs/runge.gif" width="100%"><br>**Literatura** · Fenômeno de Runge |
+| <img src="assets/gifs/interpolacao.gif" width="100%"><br>**07** · Cada novo nó sobe o grau do polinômio | <img src="assets/gifs/runge.gif" width="100%"><br>**07** · Fenômeno de Runge: mais pontos, mais oscilação |
+| <img src="assets/gifs/tres_corpos.gif" width="100%"><br>**Literatura** · Três corpos: estável × caótico | |
 
 Os GIFs das atividades 01 e 03 foram gerados dentro dos próprios notebooks; os demais por
 [`assets/gerar_gifs.py`](assets/gerar_gifs.py) (`python assets/gerar_gifs.py`).
@@ -97,7 +100,7 @@ Os GIFs das atividades 01 e 03 foram gerados dentro dos próprios notebooks; os 
 CalculoNumerico/
 ├── README.md                     ← você está aqui
 ├── stencil/                      ← comandos básicos em Python (folha de consulta)
-├── literatura/                   ← minha literatura matemática: Fenômeno de Runge
+├── literatura/                   ← minha literatura matemática: O Problema dos Três Corpos
 ├── atividades/
 │   ├── 01_erros_e_arredondamento/
 │   ├── 02_estabilidade_e_overflow/

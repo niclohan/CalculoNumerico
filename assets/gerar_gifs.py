@@ -132,7 +132,80 @@ def gif_colab():
     salvar(FuncAnimation(fig, quadro, frames=len(passos)), "colab_guia.gif", fps=0.5)
 
 
+# 5) Problema dos três corpos (literatura): Era Estável x Era Caótica --------
+def tres_corpos(r, v, h, T, eps):
+    """RK4 para 3 corpos de massa 1 no plano (G = 1). eps = suavização das colisões."""
+    def acel(r):
+        d = r[None, :, :] - r[:, None, :]                 # d[i, j] = r_j - r_i
+        dist3 = (np.sum(d**2, -1) + eps**2) ** 1.5
+        np.fill_diagonal(dist3, np.inf)
+        return np.sum(d / dist3[:, :, None], axis=1)
+
+    traj = [r.copy()]
+    for _ in range(int(round(T / h))):
+        k1r, k1v = v, acel(r)
+        k2r, k2v = v + h / 2 * k1v, acel(r + h / 2 * k1r)
+        k3r, k3v = v + h / 2 * k2v, acel(r + h / 2 * k2r)
+        k4r, k4v = v + h * k3v, acel(r + h * k3r)
+        r = r + h / 6 * (k1r + 2 * k2r + 2 * k3r + k4r)
+        v = v + h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)
+        traj.append(r.copy())
+    return np.array(traj)
+
+
+def gif_tres_corpos():
+    h, T = 1e-3, 20
+    # Era Estável: órbita em "oito" (Chenciner & Montgomery, 2000), período ≈ 6,3259
+    p, w = np.array([0.97000436, -0.24308753]), np.array([-0.93240737, -0.86473146])
+    oito = tres_corpos(np.array([p, -p, [0, 0]]), np.array([-w / 2, -w / 2, w]), h, 6.3259, eps=0)
+    # Era Caótica: duas simulações que começam a 0,000001 de distância
+    r0 = np.array([[-1, 0], [1, 0], [0, 0.8]])
+    v0 = np.array([[0, -0.3], [0, 0.3], [0.15, 0]])
+    A = tres_corpos(r0.astype(float), v0, h, T, eps=0.05)
+    B = tres_corpos(r0 + np.array([[1e-6, 0], [0, 0], [0, 0]]), v0, h, T, eps=0.05)
+    dif = np.max(np.linalg.norm(A - B, axis=2), axis=1)
+
+    cores = [AZUL, VERMELHO, VERDE]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4.6))
+    fig.patch.set_facecolor("#0b1020")
+    passos = np.linspace(0, len(A) - 1, 120).astype(int)
+
+    def estilo(ax, titulo):
+        ax.set_facecolor("#0b1020")
+        ax.set_aspect("equal")
+        ax.set_xticks([]); ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_color("#334155")
+        ax.set_title(titulo, color="white", fontsize=11)
+
+    def quadro(f):
+        k = passos[f]
+        ax1.clear(); ax2.clear()
+        k8 = k % (len(oito) - 1)
+        ax1.plot(oito[:, 0, 0], oito[:, 0, 1], color="white", lw=.6, alpha=.25)  # órbita completa
+        for j in range(3):
+            ini8 = max(0, k8 - 1500)
+            ax1.plot(oito[ini8:k8 + 1, j, 0], oito[ini8:k8 + 1, j, 1], color=cores[j], lw=2, alpha=.8)
+            ax1.plot(*oito[k8, j], "o", color=cores[j], ms=9)
+        ax1.set(xlim=(-1.3, 1.3), ylim=(-1.3, 1.3))
+        estilo(ax1, "Era Estável — órbita em oito (periódica)")
+        ini = max(0, k - 2500)  # rastro curto
+        for j in range(3):
+            ax2.plot(A[ini:k + 1, j, 0], A[ini:k + 1, j, 1], color=cores[j], lw=1.2, alpha=.7)
+            ax2.plot(B[ini:k + 1, j, 0], B[ini:k + 1, j, 1], color="white", lw=.8, ls="--", alpha=.5)
+            ax2.plot(*A[k, j], "o", color=cores[j], ms=9)
+            ax2.plot(*B[k, j], "o", mfc="none", mec="white", ms=11)
+        ax2.set(xlim=(-1.3, 2.2), ylim=(-1.3, 1.6))
+        estilo(ax2, "Era Caótica — mesma física, início 10⁻⁶ diferente")
+        ax2.text(0.02, 0.02, f"t = {k * h:5.1f}   diferença = {dif[k]:.1e}",
+                 transform=ax2.transAxes, color="#fbbf24", fontsize=10, family="monospace")
+        fig.suptitle("O Problema dos Três Corpos — RK4, h = 0,001", color="white", fontweight="bold")
+
+    salvar(FuncAnimation(fig, quadro, frames=len(passos)), "tres_corpos.gif", fps=12)
+
+
 if __name__ == "__main__":
+    gif_tres_corpos()
     gif_interpolacao()
     gif_runge()
     gif_gauss_seidel()
