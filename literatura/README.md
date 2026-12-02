@@ -3,7 +3,7 @@
 > **Livro:** *O Problema dos Três Corpos*, de Liu Cixin (ficção científica; original chinês de 2008,
 > Prêmio Hugo de 2015; no Brasil pela Suma, 2016). Virou série da Netflix em 2024 (*3 Body Problem*).
 > **Ligação com a disciplina:** erros de arredondamento (Atv. 01), passo e estabilidade de esquemas
-> explícitos (Atv. 02), métodos iterativos (Atv. 03 e 06).
+> explícitos (Atv. 02), métodos iterativos (Atv. 04 e 07).
 
 <p align="center"><img src="../assets/gifs/tres_corpos.gif" width="820" alt="À esquerda, três corpos numa órbita periódica em forma de oito; à direita, duas simulações que começam a um milionésimo de distância e acabam em trajetórias completamente diferentes"></p>
 
