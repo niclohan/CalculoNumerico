@@ -1,7 +1,7 @@
 # Cálculo Numérico — Unifesp 2026/2
 
 Repositório com todo o material que produzi na disciplina de **Cálculo Numérico** (Prof.ª Raquel Jahara Lobosco):
-as atividades em notebooks do Google Colab, um **stencil de comandos básicos em Python**, a minha
+as atividades em notebooks do Google Colab, as **aulas da professora** em Colab, um **stencil de comandos básicos em Python**, a minha
 **literatura matemática** e os GIFs que fizemos para visualizar os métodos.
 
 <p align="center">
@@ -20,14 +20,15 @@ as atividades em notebooks do Google Colab, um **stencil de comandos básicos em
 3. [Stencil — comandos básicos em Python](#3-stencil--comandos-básicos-em-python)
 4. [Minha literatura matemática](#4-minha-literatura-matemática)
 5. [Atividades](#5-atividades)
-6. [Galeria: o curso em GIFs](#6-galeria-o-curso-em-gifs)
-7. [Estrutura de pastas](#7-estrutura-de-pastas)
+6. [Aulas da professora (Colab)](#6-aulas-da-professora-colab)
+7. [Galeria: o curso em GIFs](#7-galeria-o-curso-em-gifs)
+8. [Estrutura de pastas](#8-estrutura-de-pastas)
 
 ---
 
 ## 1. Guia do curso: o que aprendi
 
-O caminho da disciplina, na ordem em que aconteceu. Cada etapa usa o que veio antes: primeiro entender
+O caminho da disciplina, na ordem em que aconteceu (em cada etapa estão as [aulas da professora](aulas/) que a acompanham). Cada etapa usa o que veio antes: primeiro entender
 que **o computador erra**, depois aprender a **achar raízes**, **resolver sistemas**, **iterar até convergir**,
 **aproximar funções por polinômios** e, por fim, **integrar** usando esses polinômios.
 
@@ -37,7 +38,7 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 ```
 
 <details>
-<summary><b>Etapa 1 — O computador não faz conta exata</b> · Atividades 01 e 02</summary>
+<summary><b>Etapa 1 — O computador não faz conta exata</b> · Atividades 01 e 02 · Aulas 01–03</summary>
 
 - **Truncar × arredondar:** truncar só apaga casas; arredondar olha o primeiro algarismo descartado e erra
   no máximo meia unidade da última casa. Quando o descartado é exatamente 5, arredonda-se "para o par".
@@ -54,7 +55,7 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 </details>
 
 <details>
-<summary><b>Etapa 2 — Achar raízes: f(x) = 0</b> · I Lista e Atividade 03</summary>
+<summary><b>Etapa 2 — Achar raízes: f(x) = 0</b> · I Lista e Atividade 03 · Aulas 04–06</summary>
 
 - **Teorema do Valor Intermediário:** se $f$ é contínua e $f(a)\,f(b) < 0$, existe raiz em $(a, b)$.
   Ele garante que existe, mas não quantas nem onde.
@@ -70,25 +71,27 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 </details>
 
 <details>
-<summary><b>Etapa 3 — Sistemas lineares Ax = b</b> · Atividades 04 e 05</summary>
+<summary><b>Etapa 3 — Sistemas lineares Ax = b</b> · Atividades 04 e 05 · Aulas 07 e 09</summary>
 
 - **Eliminação de Gauss:** zerar abaixo de cada pivô com $L_i \leftarrow L_i - m\,L_k$, $m = a_{ik}/a_{kk}$,
   e depois resolver de baixo para cima (**substituição regressiva**).
 - **Pivô nulo:** sem trocar linhas, o algoritmo para. Por isso bibliotecas como `numpy.linalg.solve`
   usam pivoteamento.
 - **Número de soluções:** comparando o posto de $A$ com o de $[A \mid b]$: solução única, infinitas ou nenhuma.
+- **Decomposição LU e Cholesky:** fatorar $A$ uma vez e reaproveitar para vários $b$ (Cholesky quando $A$ é simétrica e positiva definida).
 - **Animar ajuda a entender:** ver a matriz sendo triangularizada (Manim) deixou claro o que cada operação faz.
 
 **Em uma frase:** um algoritmo direto e exato, a menos do arredondamento, mas que exige cuidado com os pivôs.
 </details>
 
 <details>
-<summary><b>Etapa 4 — Métodos iterativos</b> · Atividade 06 (Gauss–Seidel)</summary>
+<summary><b>Etapa 4 — Métodos iterativos</b> · Atividade 06 (Gauss–Seidel) · Aula 08 (SOR)</summary>
 
 - **Gauss–Seidel:** isola uma incógnita por equação e **usa na hora** os valores recém-calculados:
   $x_i = \big(b_i - \sum_{j\ne i} a_{ij}x_j\big)/a_{ii}$.
 - **Convergência:** é garantida quando $A$ é **diagonalmente dominante** (o elemento da diagonal é maior que a
   soma dos outros da linha).
+- **SOR:** o Gauss–Seidel com um fator de relaxação $\omega$, que pode acelerar a convergência.
 - **Erro em escala log:** uma reta descendo no gráfico do erro significa que cada iteração reduz o erro
   pelo mesmo fator.
 
@@ -96,7 +99,7 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 </details>
 
 <details>
-<summary><b>Etapa 5 — Interpolação: preencher valores entre medições</b> · Atividades 07 e 08</summary>
+<summary><b>Etapa 5 — Interpolação: preencher valores entre medições</b> · Atividades 07 e 08 · Aulas 10–13</summary>
 
 - **Unicidade:** por $n+1$ pontos com $x_i$ distintos passa **um único** polinômio de grau $\le n$.
   Lagrange, Newton e `numpy` são só formas diferentes de escrevê-lo.
@@ -111,7 +114,7 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 </details>
 
 <details>
-<summary><b>Etapa 6 — Integração numérica</b> · Lista para o teste 3 (resolvida à mão)</summary>
+<summary><b>Etapa 6 — Integração numérica</b> · Lista para o teste 3 (resolvida à mão) · Aula 14</summary>
 
 - **Ideia:** trocar $f$ por polinômios simples em cada pedaço e integrar esses polinômios.
 - **Ponto médio e trapézios:** o erro cai como $h^2$ (com metade do passo, o erro fica ~4 vezes menor).
@@ -142,7 +145,7 @@ que **o computador erra**, depois aprender a **achar raízes**, **resolver siste
 ## 2. Como usar este repositório (Colab)
 
 Todos os notebooks rodam no **Google Colab**, sem instalar nada: clique no selo
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](#5-atividades) de qualquer atividade.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](#5-atividades) de qualquer atividade ou aula.
 
 <p align="center"><img src="assets/gifs/colab_guia.gif" width="640" alt="Guia em 5 passos: abrir no Colab, executar tudo, alterar parâmetros e salvar"></p>
 
@@ -188,20 +191,34 @@ O texto liga o livro aos erros de arredondamento, à estabilidade e aos métodos
 
 ## 5. Atividades
 
-Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos nomes dos links entregues no Classroom**.
+Em ordem cronológica, na pasta [`atividades/`](atividades/). Cada arquivo começa com o número da atividade.
 
 | # | No Classroom | Tema | Conteúdo | Notebook |
 |:-:|---|---|---|---|
-| 01 | Atividade I | **Erros, truncamento e arredondamento** | Erro absoluto/relativo, medidas de pressão arterial, vazão de Hagen–Poiseuille, GIF da sensibilidade ao raio | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade1_CN.ipynb) [`Atividade1_CN.ipynb`](Atividade1_CN.ipynb) |
-| 02 | Atividade II — Overflow | **Estabilidade e overflow** | Esquema explícito para escoamento de Couette, condição de estabilidade, `float32` × `float64`, refinamento de malha | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade2_CN.ipynb) [`Atividade2_CN.ipynb`](Atividade2_CN.ipynb) |
-| 03 | Atividade III | **Zeros de funções** | Bisseção, Newton e Secante, critérios de parada, tabela comparativa, casos de falha (ciclo do Newton), GIFs | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_3.ipynb) [`atividade_3.ipynb`](atividade_3.ipynb) |
-| 04 | Animação da Eliminação de Gauss | **Eliminação de Gauss animada** | Triangularização + substituição regressiva passo a passo, animação com Manim | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/gauss_eliminacao.ipynb) [`gauss_eliminacao.ipynb`](gauss_eliminacao.ipynb) |
-| 05 | Sistemas Lineares | **Sistemas lineares** | Lista de exercícios: eliminação de Gauss à mão e implementação numérica | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_5_sistemas_lineares.ipynb) [`atividade_5_sistemas_lineares.ipynb`](atividade_5_sistemas_lineares.ipynb) |
-| 06 | Gauss–Seidel (19/10) | **Gauss–Seidel** | Pasta `Atividade_19/` (o nome vem da data da atividade, 19/10, e é o link entregue no Classroom). Método iterativo, tabela de iterações, gráficos de convergência, dominância diagonal (+ PDF entregue) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade_19/10_Gauss_Seidel.ipynb) [`10_Gauss_Seidel.ipynb`](Atividade_19/10_Gauss_Seidel.ipynb) |
-| 07 | Polinômio de Lagrange | **Polinômio de Lagrange** | Funções-base, exemplo à mão ($\ln 3$), implementação, GIF do polinômio sendo montado, erro de interpolação, unicidade | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/polinomio_de_lagrange.ipynb) [`polinomio_de_lagrange.ipynb`](polinomio_de_lagrange.ipynb) |
-| 08 | Erro interpolação | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Interpolacao_Polinomial_Nichollas_Lohan.ipynb) [`Interpolacao_Polinomial_Nichollas_Lohan.ipynb`](Interpolacao_Polinomial_Nichollas_Lohan.ipynb) |
+| 01 | Atividade I | **Erros, truncamento e arredondamento** | Erro absoluto/relativo, medidas de pressão arterial, vazão de Hagen–Poiseuille, GIF da sensibilidade ao raio (+ [tabelas e gráficos](atividades/01_tabelas_e_graficos.zip)) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/01_erros_truncamento_arredondamento.ipynb) [`01_erros_truncamento_arredondamento.ipynb`](atividades/01_erros_truncamento_arredondamento.ipynb) |
+| 02 | Atividade II — Overflow | **Estabilidade e overflow** | Esquema explícito para escoamento de Couette, condição de estabilidade, `float32` × `float64`, refinamento de malha | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/02_estabilidade_overflow.ipynb) [`02_estabilidade_overflow.ipynb`](atividades/02_estabilidade_overflow.ipynb) |
+| 03 | Atividade III | **Zeros de funções** | Bisseção, Newton e Secante, critérios de parada, tabela comparativa, casos de falha (ciclo do Newton), GIFs | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/03_zeros_de_funcoes.ipynb) [`03_zeros_de_funcoes.ipynb`](atividades/03_zeros_de_funcoes.ipynb) |
+| 04 | Animação da Eliminação de Gauss | **Eliminação de Gauss animada** | Triangularização + substituição regressiva passo a passo, animação com Manim | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/04_eliminacao_de_gauss.ipynb) [`04_eliminacao_de_gauss.ipynb`](atividades/04_eliminacao_de_gauss.ipynb) |
+| 05 | Sistemas Lineares | **Sistemas lineares** | Lista de exercícios: eliminação de Gauss à mão e implementação numérica | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/05_sistemas_lineares.ipynb) [`05_sistemas_lineares.ipynb`](atividades/05_sistemas_lineares.ipynb) |
+| 06 | Gauss–Seidel (19/10) | **Gauss–Seidel** | Método iterativo, tabela de iterações, gráficos de convergência, dominância diagonal (+ [PDF entregue](atividades/06_gauss_seidel_entrega.pdf)) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/06_gauss_seidel.ipynb) [`06_gauss_seidel.ipynb`](atividades/06_gauss_seidel.ipynb) |
+| 07 | Polinômio de Lagrange | **Polinômio de Lagrange** | Funções-base, exemplo à mão ($\ln 3$), implementação, GIF do polinômio sendo montado, erro de interpolação, unicidade | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/07_polinomio_de_lagrange.ipynb) [`07_polinomio_de_lagrange.ipynb`](atividades/07_polinomio_de_lagrange.ipynb) |
+| 08 | Erro interpolação | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividades/08_interpolacao_polinomial.ipynb) [`08_interpolacao_polinomial.ipynb`](atividades/08_interpolacao_polinomial.ipynb) |
 
-## 6. Galeria: o curso em GIFs
+## 6. Aulas da professora (Colab)
+
+📚 [`aulas/`](aulas/) — os 14 notebooks das aulas práticas da Prof.ª Raquel, copiados do repositório dela,
+[rjlobosco/unifesp](https://github.com/rjlobosco/unifesp), sem alterações e renomeados na ordem do curso.
+O [índice da pasta](aulas/README.md) tem data, tema, selo do Colab e link para o original de cada um.
+
+| Etapa | Aulas |
+|---|---|
+| Erros e ponto flutuante | 01 Erros computacionais · 02 Cancelamento numérico · 03 Bases numéricas |
+| Zeros de funções | 04 TVI e bisseção · 05 Ponto fixo e método babilônico · 06 Newton e secantes |
+| Sistemas lineares | 07 Gauss e LU · 08 SOR · 09 Cholesky |
+| Interpolação | 10 Lagrange · 11 Atividade explanatória · 12 Continuação · 13 Erros na interpolação |
+| Integração | 14 Integração numérica |
+
+## 7. Galeria: o curso em GIFs
 
 | | |
 |:-:|:-:|
@@ -214,24 +231,26 @@ Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos
 Os GIFs das atividades 01, 03 e 07 foram gerados dentro dos próprios notebooks; os demais por
 [`assets/gerar_gifs.py`](assets/gerar_gifs.py) (`python assets/gerar_gifs.py`).
 
-## 7. Estrutura de pastas
+## 8. Estrutura de pastas
 
 ```
 CalculoNumerico/
-├── README.md                                       ← você está aqui
-├── stencil/                                        ← comandos básicos em Python (folha de consulta)
-├── literatura/                                     ← minha literatura matemática: O Problema dos Três Corpos
-├── Atividade1_CN.ipynb                             ← 01  (+ tabelas_e_graficos.zip)
-├── Atividade2_CN.ipynb                             ← 02
-├── atividade_3.ipynb                               ← 03
-├── gauss_eliminacao.ipynb                          ← 04
-├── atividade_5_sistemas_lineares.ipynb             ← 05
-├── Atividade_19/                                   ← 06  Gauss–Seidel de 19/10 (notebook + PDF entregue)
-├── polinomio_de_lagrange.ipynb                     ← 07
-├── Interpolacao_Polinomial_Nichollas_Lohan.ipynb   ← 08
-├── tabelas_e_graficos.zip                          ← tabelas e gráficos da Atividade 01
+├── README.md                     ← você está aqui
+├── atividades/                   ← minhas atividades, 01 a 08
+│   ├── 01_erros_truncamento_arredondamento.ipynb   (+ 01_tabelas_e_graficos.zip)
+│   ├── 02_estabilidade_overflow.ipynb
+│   ├── 03_zeros_de_funcoes.ipynb
+│   ├── 04_eliminacao_de_gauss.ipynb
+│   ├── 05_sistemas_lineares.ipynb
+│   ├── 06_gauss_seidel.ipynb                       (+ 06_gauss_seidel_entrega.pdf)
+│   ├── 07_polinomio_de_lagrange.ipynb
+│   └── 08_interpolacao_polinomial.ipynb
+├── aulas/                        ← aulas da professora em Colab, 01 a 14 (com índice)
+├── stencil/                      ← comandos básicos em Python (folha de consulta)
+├── literatura/                   ← minha literatura matemática: O Problema dos Três Corpos
 └── assets/
-    ├── gerar_gifs.py                               ← script que gera os GIFs novos
+    ├── gerar_gifs.py             ← script que gera os GIFs novos
+    ├── tabela_resultados_atividade_3.png
     └── gifs/
 ```
 
