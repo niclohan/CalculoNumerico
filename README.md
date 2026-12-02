@@ -164,6 +164,7 @@ A Atividade 04 também usa [Manim](https://www.manim.community/) (o próprio not
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/stencil/stencil_comandos_basicos_python.ipynb)
 &nbsp;[`stencil/stencil_comandos_basicos_python.ipynb`](stencil/stencil_comandos_basicos_python.ipynb)
+· 📄 **PDF:** [`stencil/stencil_comandos_basicos_python.pdf`](stencil/stencil_comandos_basicos_python.pdf)
 
 Folha de consulta para abrir ao lado de qualquer atividade. Cada seção tem o comando mínimo, um
 exemplo que roda e onde ele aparece na disciplina:
@@ -246,7 +247,7 @@ CalculoNumerico/
 │   ├── 07_polinomio_de_lagrange.ipynb
 │   └── 08_interpolacao_polinomial.ipynb
 ├── aulas/                        ← aulas da professora em Colab, 01 a 14 (com índice)
-├── stencil/                      ← comandos básicos em Python (folha de consulta)
+├── stencil/                      ← comandos básicos em Python: notebook + PDF para imprimir
 ├── literatura/                   ← minha literatura matemática: O Problema dos Três Corpos
 └── assets/
     ├── gerar_gifs.py             ← script que gera os GIFs novos
