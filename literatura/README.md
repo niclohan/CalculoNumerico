@@ -9,10 +9,10 @@
 
 ## O trecho escolhido
 
-<!-- COLE AQUI o trecho do capítulo 17 (diálogo de Newton e von Neumann, ou a demonstração das
-     "portas lógicas" com os soldados). -->
+<!-- Para um trecho maior: copie do capítulo 17 a demonstração das portas lógicas com os soldados
+     e cole aqui no lugar da frase abaixo, mantendo o formato de citação (>). -->
 
-> *"[cole aqui o trecho do livro]"*
+> *"Pelas ordens do grande imperador, liguem o computador!"*
 >
 > — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 17: "Três corpos: Newton, Von Neumann, o primeiro imperador e sizígia".
 
