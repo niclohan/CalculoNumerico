@@ -77,26 +77,24 @@ Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos
 |:-:|---|---|---|---|
 | 01 | Atividade I | **Erros, truncamento e arredondamento** | Erro absoluto/relativo, medidas de pressão arterial, vazão de Hagen–Poiseuille, GIF da sensibilidade ao raio | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade1_CN.ipynb) [`Atividade1_CN.ipynb`](Atividade1_CN.ipynb) |
 | 02 | Atividade II — Overflow | **Estabilidade e overflow** | Esquema explícito para escoamento de Couette, condição de estabilidade, `float32` × `float64`, refinamento de malha | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade2_CN.ipynb) [`Atividade2_CN.ipynb`](Atividade2_CN.ipynb) |
-| 03 | I Lista de Exercícios | **Truncamento, Babilônico, TVI e bisseção** | 19 exercícios resolvidos à mão e conferidos em código (`Decimal` para arredondar "para o par"), tabelas de iterações | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/lista_1_truncamento_babilonico_bissecao.ipynb) [`lista_1_truncamento_babilonico_bissecao.ipynb`](lista_1_truncamento_babilonico_bissecao.ipynb) |
-| 04 | Atividade III | **Zeros de funções** | Bisseção, Newton e Secante, critérios de parada, tabela comparativa, casos de falha (ciclo do Newton), GIFs | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_3.ipynb) [`atividade_3.ipynb`](atividade_3.ipynb) |
-| 05 | Animação da Eliminação de Gauss | **Eliminação de Gauss animada** | Triangularização + substituição regressiva passo a passo, animação com Manim | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/gauss_eliminacao.ipynb) [`gauss_eliminacao.ipynb`](gauss_eliminacao.ipynb) |
-| 06 | Sistemas Lineares | **Sistemas lineares** | Lista de exercícios: eliminação de Gauss à mão e implementação numérica | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_5_sistemas_lineares.ipynb) [`atividade_5_sistemas_lineares.ipynb`](atividade_5_sistemas_lineares.ipynb) |
-| 07 | Gauss–Seidel (19/10) | **Gauss–Seidel** | Método iterativo, tabela de iterações, gráficos de convergência, dominância diagonal (+ PDF entregue) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade_19/10_Gauss_Seidel.ipynb) [`10_Gauss_Seidel.ipynb`](Atividade_19/10_Gauss_Seidel.ipynb) |
-| 08 | Polinômio de Lagrange | **Polinômio de Lagrange** | Funções-base, exemplo à mão ($\ln 3$), implementação, GIF do polinômio sendo montado, erro de interpolação, unicidade | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/polinomio_de_lagrange.ipynb) [`polinomio_de_lagrange.ipynb`](polinomio_de_lagrange.ipynb) |
-| 09 | Erro interpolação | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Interpolacao_Polinomial_Nichollas_Lohan.ipynb) [`Interpolacao_Polinomial_Nichollas_Lohan.ipynb`](Interpolacao_Polinomial_Nichollas_Lohan.ipynb) |
-| 10 | Lista para o teste 3 | **Interpolação e integração numérica** | Linear, Lagrange, diferenças divididas de Newton, ponto médio, trapézios, Simpson 1/3 e questão integradora com dados experimentais | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/lista_teste_3_interpolacao_integracao.ipynb) [`lista_teste_3_interpolacao_integracao.ipynb`](lista_teste_3_interpolacao_integracao.ipynb) |
+| 03 | Atividade III | **Zeros de funções** | Bisseção, Newton e Secante, critérios de parada, tabela comparativa, casos de falha (ciclo do Newton), GIFs | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_3.ipynb) [`atividade_3.ipynb`](atividade_3.ipynb) |
+| 04 | Animação da Eliminação de Gauss | **Eliminação de Gauss animada** | Triangularização + substituição regressiva passo a passo, animação com Manim | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/gauss_eliminacao.ipynb) [`gauss_eliminacao.ipynb`](gauss_eliminacao.ipynb) |
+| 05 | Sistemas Lineares | **Sistemas lineares** | Lista de exercícios: eliminação de Gauss à mão e implementação numérica | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/atividade_5_sistemas_lineares.ipynb) [`atividade_5_sistemas_lineares.ipynb`](atividade_5_sistemas_lineares.ipynb) |
+| 06 | Gauss–Seidel (19/10) | **Gauss–Seidel** | Pasta `Atividade_19/` (o nome vem da data da atividade, 19/10, e é o link entregue no Classroom). Método iterativo, tabela de iterações, gráficos de convergência, dominância diagonal (+ PDF entregue) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Atividade_19/10_Gauss_Seidel.ipynb) [`10_Gauss_Seidel.ipynb`](Atividade_19/10_Gauss_Seidel.ipynb) |
+| 07 | Polinômio de Lagrange | **Polinômio de Lagrange** | Funções-base, exemplo à mão ($\ln 3$), implementação, GIF do polinômio sendo montado, erro de interpolação, unicidade | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/polinomio_de_lagrange.ipynb) [`polinomio_de_lagrange.ipynb`](polinomio_de_lagrange.ipynb) |
+| 08 | Erro interpolação | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Interpolacao_Polinomial_Nichollas_Lohan.ipynb) [`Interpolacao_Polinomial_Nichollas_Lohan.ipynb`](Interpolacao_Polinomial_Nichollas_Lohan.ipynb) |
 
 ## 5. Galeria: o curso em GIFs
 
 | | |
 |:-:|:-:|
-| <img src="assets/gifs/atv1_erros.gif" width="100%"><br>**01** · Erro relativo da vazão ao variar o raio | <img src="assets/gifs/bissecao.gif" width="100%"><br>**04** · Bisseção: o intervalo encolhendo |
-| <img src="assets/gifs/newton.gif" width="100%"><br>**04** · Newton: tangentes até a raiz | <img src="assets/gifs/secante.gif" width="100%"><br>**04** · Secante: retas por dois pontos |
-| <img src="assets/gifs/newton_ciclo.gif" width="100%"><br>**04** · Quando o Newton falha: ciclo 0 → 1 → 0 | <img src="assets/gifs/gauss_seidel.gif" width="100%"><br>**07** · Gauss–Seidel convergindo para (1, 2, −1) |
-| <img src="assets/gifs/interpolacao.gif" width="100%"><br>**09** · Cada novo nó sobe o grau do polinômio | <img src="assets/gifs/runge.gif" width="100%"><br>**09** · Fenômeno de Runge: mais pontos, mais oscilação |
-| <img src="assets/gifs/lagrange.gif" width="100%"><br>**08** · Lagrange: somando $y_i L_i(x)$ termo a termo | <img src="assets/gifs/tres_corpos.gif" width="100%"><br>**Literatura** · Três corpos: estável × caótico |
+| <img src="assets/gifs/atv1_erros.gif" width="100%"><br>**01** · Erro relativo da vazão ao variar o raio | <img src="assets/gifs/bissecao.gif" width="100%"><br>**03** · Bisseção: o intervalo encolhendo |
+| <img src="assets/gifs/newton.gif" width="100%"><br>**03** · Newton: tangentes até a raiz | <img src="assets/gifs/secante.gif" width="100%"><br>**03** · Secante: retas por dois pontos |
+| <img src="assets/gifs/newton_ciclo.gif" width="100%"><br>**03** · Quando o Newton falha: ciclo 0 → 1 → 0 | <img src="assets/gifs/gauss_seidel.gif" width="100%"><br>**06** · Gauss–Seidel convergindo para (1, 2, −1) |
+| <img src="assets/gifs/interpolacao.gif" width="100%"><br>**08** · Cada novo nó sobe o grau do polinômio | <img src="assets/gifs/runge.gif" width="100%"><br>**08** · Fenômeno de Runge: mais pontos, mais oscilação |
+| <img src="assets/gifs/lagrange.gif" width="100%"><br>**07** · Lagrange: somando $y_i L_i(x)$ termo a termo | <img src="assets/gifs/tres_corpos.gif" width="100%"><br>**Literatura** · Três corpos: estável × caótico |
 
-Os GIFs das atividades 01, 04 e 08 foram gerados dentro dos próprios notebooks; os demais por
+Os GIFs das atividades 01, 03 e 07 foram gerados dentro dos próprios notebooks; os demais por
 [`assets/gerar_gifs.py`](assets/gerar_gifs.py) (`python assets/gerar_gifs.py`).
 
 ## 6. Estrutura de pastas
@@ -108,17 +106,16 @@ CalculoNumerico/
 ├── literatura/                                     ← minha literatura matemática: O Problema dos Três Corpos
 ├── Atividade1_CN.ipynb                             ← 01  (+ tabelas_e_graficos.zip)
 ├── Atividade2_CN.ipynb                             ← 02
-├── lista_1_truncamento_babilonico_bissecao.ipynb   ← 03
-├── atividade_3.ipynb                               ← 04
-├── gauss_eliminacao.ipynb                          ← 05
-├── atividade_5_sistemas_lineares.ipynb             ← 06
-├── Atividade_19/                                   ← 07  (notebook + PDF entregue)
-├── polinomio_de_lagrange.ipynb                     ← 08
-├── Interpolacao_Polinomial_Nichollas_Lohan.ipynb   ← 09
-├── lista_teste_3_interpolacao_integracao.ipynb     ← 10
+├── atividade_3.ipynb                               ← 03
+├── gauss_eliminacao.ipynb                          ← 04
+├── atividade_5_sistemas_lineares.ipynb             ← 05
+├── Atividade_19/                                   ← 06  Gauss–Seidel de 19/10 (notebook + PDF entregue)
+├── polinomio_de_lagrange.ipynb                     ← 07
+├── Interpolacao_Polinomial_Nichollas_Lohan.ipynb   ← 08
+├── tabelas_e_graficos.zip                          ← tabelas e gráficos da Atividade 01
 └── assets/
     ├── gerar_gifs.py                               ← script que gera os GIFs novos
     └── gifs/
 ```
 
-As atividades "impresso" (Atividades 1–3 e Testes 1–3) foram feitas em papel, em sala, e não estão aqui.
+As listas de exercícios (I Lista e Lista para o teste 3) e as atividades "impresso" (Atividades 1–3 e Testes 1–3) foram resolvidas à mão e entregues em papel, por isso não estão aqui.
