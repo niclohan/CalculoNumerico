@@ -9,89 +9,35 @@
 
 ## O trecho escolhido
 
-<Na minha mente, o primeiro “vazio” que criei foi a infinitude do espaço.
-Não havia nada nele, nem luz. Mas logo percebi que esse universo vazio não me
-daria paz. Na verdade, ele me enchia de uma ansiedade generalizada, como se
-eu fosse um homem que tentava se segurar em qualquer coisa para não morrer
-afogado.
-Então criei uma esfera para mim nesse espaço infinito: não muito grande,
-mas que tivesse massa. Só que meu estado mental não melhorou. A esfera
-flutuava no meio do “vazio” — no espaço infinito, qualquer lugar podia ser o
-meio. O universo não continha nada que pudesse agir na esfera, e ela não podia
-agir em nada. Ficava lá, imóvel, eterna, como uma releitura perfeita da morte.
-Criei uma segunda esfera de massa igual à da primeira. As duas tinham
-uma superfície completamente reflexiva. Cada uma refletia a imagem da outra,
-exibindo a única existência do universo além de si mesma. Mas a situação não
-melhorou muito. Se as esferas não tivessem nenhum movimento inicial — isto é,
-se não fossem empurradas por mim —, elas logo seriam atraídas pelas
-respectivas forças gravitacionais. As duas esferas então continuariam juntas e
-permaneceriam imóveis, um símbolo da morte. Se tivessem um movimento
-inicial e não colidissem, ficariam orbitando uma à outra sob a influência da
-gravidade. Independente das condições iniciais, as revoluções acabariam se
-estabilizando e se tornando imutáveis: a dança da morte.
-Então introduzi uma terceira esfera e, para minha surpresa, a situação
-mudou completamente. Como já disse, na minha cabeça, qualquer figura
-geométrica se transforma em números. Todos os universos (o sem esferas, o
-com uma e o com duas) apareciam para mim como uma ou algumas equações,
-como um punhado de folhas solitárias no final do outono. Mas essa terceira
-esfera infundiu o “vazio” de vida. As três esferas, ao receberem um movimento
-inicial, realizavam uma série complexa e aparentemente aleatória de
-movimentos. Parecia uma chuva torrencial incessante de equações descritivas.
-De repente, adormeci. As três esferas continuaram dançando nos meus
-sonhos, uma dança sem padrões nem repetições. Porém, nas profundezas da
-minha mente, a dança possuía um ritmo, só que o período de repetição era
-infinitamente longo. Isso me fascinou. Eu queria descrever o período inteiro, ou
-pelo menos uma parte.
-No dia seguinte, continuei pensando nas três esferas que dançavam no “vazio”.
-Eu nunca tinha ficado tão concentrado. Chegou ao ponto de um dos monges
-perguntar ao abade se eu tinha problemas mentais. O abade riu e disse:
-— Não se preocupe. Ele encontrou o vazio.
-Sim, eu havia encontrado o vazio. Agora poderia ficar em paz em uma
-cidade efervescente. Até mesmo no meio de uma multidão barulhenta, meu
-coração continuaria completamente tranquilo. Pela primeira vez, gostei de
-matemática. Estava me sentindo como um libertino que vivia saltando de mulher
-em mulher até de repente se dar conta de que está apaixonado.
-Os princípios da física por trás do problema dos três corpos* são muito
-simples. É sobretudo um problema matemático.
-— Você não ouviu falar de Henri Poincaré? — perguntou Wang Miao,
-interrompendo Wei.**
-Na época, não. Sim, eu sei que uma pessoa que estuda matemática deveria saber
-de um gênio como Poincaré, mas eu não idolatrava gênios e não queria me
-tornar um, então não conhecia o trabalho dele. Porém, mesmo que tivesse
-conhecido, eu teria continuado insistindo no problema dos três corpos.
-Parece que todo mundo acredita que Poincaré provou que o problema dos
-três corpos não tem solução, mas acho que as pessoas se enganaram. Ele só
-provou que havia uma dependência sensível em condições iniciais e que o
-sistema de três corpos não podia ser solucionado por integrais. Mas essa
-sensibilidade não é o mesmo que completa indeterminabilidade. A questão é que
-a solução contém uma quantidade maior de formas diferentes. É preciso criar
-um novo algoritmo.
-Naquele tempo, eu só pensava em uma coisa. Vocês já ouviram falar do
-método Monte Carlo? Ah, é um programa de computador usado com frequência
-para calcular a área de formas irregulares. Para ser mais específico: o programa
-coloca a figura de interesse em uma figura de área conhecida, como um círculo,
-e a golpeia várias vezes com bolinhas minúsculas em pontos aleatórios, sem
-nunca acertar o mesmo lugar duas vezes. Depois de uma grande quantidade de
-bolas, a proporção de bolas que cabem na forma irregular em comparação com
-a quantidade total de bolas usadas para golpear o círculo vai resultar na área da
-forma. É claro que, quanto menores forem as bolas usadas, mais preciso será o resultado.
-Embora o método seja simples, demonstra como é matematicamente
-possível que a força bruta aleatória supere a lógica precisa. É uma abordagem
-numérica que usa quantidade para obter qualidade. Essa é a minha estratégia
-para resolver o problema dos três corpos. Estudo o sistema um momento por vez.
-A cada momento, os vetores de movimento das esferas podem se combinar em
-formas infinitas. Trato cada combinação como um ser vivo. O segredo é
-estabelecer algumas regras: que combinações de vetores de movimento são
-“saudáveis” e “benéficas” e que combinações são “prejudiciais” e “nocivas”. As
-primeiras levam uma vantagem para a sobrevivência, ao passo que as outras são
-preteridas. A computação em seguida elimina as combinações preteridas e
-preserva as que têm vantagem. A combinação final que persiste é a previsão
-correta para a configuração seguinte do sistema, o momento seguinte no tempo.
-— É um algoritmo evolucionário — disse Wang.
-— Que bom que eu convidei você. — Shi Qiang fez um gesto com a cabeça
-para Wang.>
-
-> *[trecho do capítulo 16]*
+> Na minha mente, o primeiro “vazio” que criei foi a infinitude do espaço. Não havia nada nele, nem luz. Mas logo percebi que esse universo vazio não me daria paz. Na verdade, ele me enchia de uma ansiedade generalizada, como se eu fosse um homem que tentava se segurar em qualquer coisa para não morrer afogado.
+>
+> Então criei uma esfera para mim nesse espaço infinito: não muito grande, mas que tivesse massa. Só que meu estado mental não melhorou. A esfera flutuava no meio do “vazio” — no espaço infinito, qualquer lugar podia ser o meio. O universo não continha nada que pudesse agir na esfera, e ela não podia agir em nada. Ficava lá, imóvel, eterna, como uma releitura perfeita da morte.
+>
+> Criei uma segunda esfera de massa igual à da primeira. As duas tinham uma superfície completamente reflexiva. Cada uma refletia a imagem da outra, exibindo a única existência do universo além de si mesma. Mas a situação não melhorou muito. Se as esferas não tivessem nenhum movimento inicial — isto é, se não fossem empurradas por mim —, elas logo seriam atraídas pelas respectivas forças gravitacionais. As duas esferas então continuariam juntas e permaneceriam imóveis, um símbolo da morte. Se tivessem um movimento inicial e não colidissem, ficariam orbitando uma à outra sob a influência da gravidade. Independente das condições iniciais, as revoluções acabariam se estabilizando e se tornando imutáveis: a dança da morte.
+>
+> Então introduzi uma terceira esfera e, para minha surpresa, a situação mudou completamente. Como já disse, na minha cabeça, qualquer figura geométrica se transforma em números. Todos os universos (o sem esferas, o com uma e o com duas) apareciam para mim como uma ou algumas equações, como um punhado de folhas solitárias no final do outono. Mas essa terceira esfera infundiu o “vazio” de vida. As três esferas, ao receberem um movimento inicial, realizavam uma série complexa e aparentemente aleatória de movimentos. Parecia uma chuva torrencial incessante de equações descritivas.
+>
+> De repente, adormeci. As três esferas continuaram dançando nos meus sonhos, uma dança sem padrões nem repetições. Porém, nas profundezas da minha mente, a dança possuía um ritmo, só que o período de repetição era infinitamente longo. Isso me fascinou. Eu queria descrever o período inteiro, ou pelo menos uma parte.
+>
+> No dia seguinte, continuei pensando nas três esferas que dançavam no “vazio”. Eu nunca tinha ficado tão concentrado. Chegou ao ponto de um dos monges perguntar ao abade se eu tinha problemas mentais. O abade riu e disse:
+>
+> — Não se preocupe. Ele encontrou o vazio.
+>
+> Sim, eu havia encontrado o vazio. Agora poderia ficar em paz em uma cidade efervescente. Até mesmo no meio de uma multidão barulhenta, meu coração continuaria completamente tranquilo. Pela primeira vez, gostei de matemática. Estava me sentindo como um libertino que vivia saltando de mulher em mulher até de repente se dar conta de que está apaixonado.
+>
+> Os princípios da física por trás do problema dos três corpos são muito simples. É sobretudo um problema matemático.
+>
+> — Você não ouviu falar de Henri Poincaré? — perguntou Wang Miao, interrompendo Wei.
+>
+> Na época, não. Sim, eu sei que uma pessoa que estuda matemática deveria saber de um gênio como Poincaré, mas eu não idolatrava gênios e não queria me tornar um, então não conhecia o trabalho dele. Porém, mesmo que tivesse conhecido, eu teria continuado insistindo no problema dos três corpos.
+>
+> Parece que todo mundo acredita que Poincaré provou que o problema dos três corpos não tem solução, mas acho que as pessoas se enganaram. Ele só provou que havia uma dependência sensível em condições iniciais e que o sistema de três corpos não podia ser solucionado por integrais. Mas essa sensibilidade não é o mesmo que completa indeterminabilidade. A questão é que a solução contém uma quantidade maior de formas diferentes. É preciso criar um novo algoritmo.
+>
+> Naquele tempo, eu só pensava em uma coisa. Vocês já ouviram falar do método Monte Carlo? Ah, é um programa de computador usado com frequência para calcular a área de formas irregulares. Para ser mais específico: o programa coloca a figura de interesse em uma figura de área conhecida, como um círculo, e a golpeia várias vezes com bolinhas minúsculas em pontos aleatórios, sem nunca acertar o mesmo lugar duas vezes. Depois de uma grande quantidade de bolas, a proporção de bolas que cabem na forma irregular em comparação com a quantidade total de bolas usadas para golpear o círculo vai resultar na área da forma. É claro que, quanto menores forem as bolas usadas, mais preciso será o resultado.
+>
+> Embora o método seja simples, demonstra como é matematicamente possível que a força bruta aleatória supere a lógica precisa. É uma abordagem numérica que usa quantidade para obter qualidade. Essa é a minha estratégia para resolver o problema dos três corpos. Estudo o sistema um momento por vez. A cada momento, os vetores de movimento das esferas podem se combinar em formas infinitas. Trato cada combinação como um ser vivo. O segredo é estabelecer algumas regras: que combinações de vetores de movimento são “saudáveis” e “benéficas” e que combinações são “prejudiciais” e “nocivas”. As primeiras levam uma vantagem para a sobrevivência, ao passo que as outras são preteridas. A computação em seguida elimina as combinações preteridas e preserva as que têm vantagem. A combinação final que persiste é a previsão correta para a configuração seguinte do sistema, o momento seguinte no tempo.
+>
+> — É um algoritmo evolucionário — disse Wang.
 >
 > — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 16: "O problema dos três corpos".
 

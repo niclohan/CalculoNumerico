@@ -63,7 +63,9 @@ erros comuns e atalhos do Colab.
 <img src="assets/gifs/tres_corpos.gif" width="760" alt="Órbita estável em oito ao lado de duas simulações caóticas que começam quase iguais e divergem">
 
 No livro de ficção científica, uma civilização num planeta com três sóis tenta prever o movimento
-deles, chegando a montar um "computador" feito de milhões de soldados. O texto mostra que o
+deles, chegando a montar um "computador" feito de milhões de soldados. A página traz um **trecho do capítulo 16**, em que o
+matemático Wei Cheng explica o problema imaginando uma, duas e três esferas no espaço, e uma tabela que lê
+cada parte do trecho com a matemática do curso. O texto mostra que o
 drama tem base matemática real: o problema dos três corpos não tem fórmula fechada e só se resolve
 numericamente (**Euler × RK4**, escolha do passo $h$). Além disso, é **caótico**: simulando em
 Python, cada ganho de 1000× na precisão inicial rende só ~5 a 8 unidades de tempo de previsão.
