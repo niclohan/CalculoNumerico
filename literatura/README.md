@@ -9,13 +9,23 @@
 
 ## O trecho escolhido
 
-<!-- COLE AQUI o trecho do livro (o capítulo do jogo "Três Corpos" em que aparecem Newton, von Neumann e
-     o imperador Qin Shi Huang montando o computador de soldados). Mantenha as aspas/blockquote e preencha
-     capítulo e página para a citação ficar completa. -->
+<!-- COLE AQUI o trecho do capítulo 17 (diálogo de Newton e von Neumann, ou a demonstração das
+     "portas lógicas" com os soldados). Preencha a página para a citação ficar completa. -->
 
 > *"[cole aqui o trecho do livro]"*
 >
-> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. __, p. __.
+> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 17, p. __.
+
+**Onde está:** capítulo 17, uma das rodadas do jogo *Três Corpos* (na edição em inglês, *"Three Body: Newton,
+Von Neumann, the First Emperor, and Tri-Solar Syzygy"*). Nele:
+
+1. **Newton** acha que, com o cálculo que acabou de inventar, prever os três sóis vai ser fácil;
+   **von Neumann** desconfia, porque as contas são grandes demais para fazer à mão.
+2. A proposta dele: usar **pessoas** como peças de um computador. Três soldados do imperador **Qin Shi Huang**,
+   com bandeiras brancas e pretas, demonstram as **portas lógicas** (E, OU, NÃO...).
+3. O imperador junta um exército de **30 milhões de soldados** e monta o computador humano: batalhões viram
+   processador, memória e barramentos, e o sistema roda as equações do movimento dos sóis.
+4. A previsão sai, mas não adianta: um **alinhamento dos três sóis** (*sizígia trissolar*) destrói a civilização.
 
 **Por que este trecho:** é o momento em que o livro transforma um problema de física (prever três sóis)
 num problema de **cálculo numérico**: escrever as equações, discretizar o tempo e fazer contas em
