@@ -10,14 +10,13 @@
 ## O trecho escolhido
 
 <!-- COLE AQUI o trecho do capítulo 17 (diálogo de Newton e von Neumann, ou a demonstração das
-     "portas lógicas" com os soldados). Preencha a página para a citação ficar completa. -->
+     "portas lógicas" com os soldados). -->
 
 > *"[cole aqui o trecho do livro]"*
 >
-> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 17, p. __.
+> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 17: "Três corpos: Newton, Von Neumann, o primeiro imperador e sizígia".
 
-**Onde está:** capítulo 17, uma das rodadas do jogo *Três Corpos* (na edição em inglês, *"Three Body: Newton,
-Von Neumann, the First Emperor, and Tri-Solar Syzygy"*). Nele:
+**Onde está:** capítulo 17, uma das rodadas do jogo *Três Corpos*. Nele:
 
 1. **Newton** acha que, com o cálculo que acabou de inventar, prever os três sóis vai ser fácil;
    **von Neumann** desconfia, porque as contas são grandes demais para fazer à mão.
