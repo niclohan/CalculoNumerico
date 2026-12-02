@@ -15,19 +15,134 @@ as atividades em notebooks do Google Colab, um **stencil de comandos básicos em
 
 ## Sumário
 
-1. [Como usar este repositório (Colab)](#1-como-usar-este-repositório-colab)
-2. [Stencil — comandos básicos em Python](#2-stencil--comandos-básicos-em-python)
-3. [Minha literatura matemática](#3-minha-literatura-matemática)
-4. [Atividades](#4-atividades)
-5. [Galeria: o curso em GIFs](#5-galeria-o-curso-em-gifs)
-6. [Estrutura de pastas](#6-estrutura-de-pastas)
+1. [Guia do curso: o que aprendi](#1-guia-do-curso-o-que-aprendi)
+2. [Como usar este repositório (Colab)](#2-como-usar-este-repositório-colab)
+3. [Stencil — comandos básicos em Python](#3-stencil--comandos-básicos-em-python)
+4. [Minha literatura matemática](#4-minha-literatura-matemática)
+5. [Atividades](#5-atividades)
+6. [Galeria: o curso em GIFs](#6-galeria-o-curso-em-gifs)
+7. [Estrutura de pastas](#7-estrutura-de-pastas)
 
 ---
 
-## 1. Como usar este repositório (Colab)
+## 1. Guia do curso: o que aprendi
+
+O caminho da disciplina, na ordem em que aconteceu. Cada etapa usa o que veio antes: primeiro entender
+que **o computador erra**, depois aprender a **achar raízes**, **resolver sistemas**, **iterar até convergir**,
+**aproximar funções por polinômios** e, por fim, **integrar** usando esses polinômios.
+
+```
+ Erros e ponto flutuante ──► Zeros de funções ──► Sistemas lineares ──► Métodos iterativos ──► Interpolação ──► Integração
+       (01, 02)               (I Lista, 03)          (04, 05)                 (06)               (07, 08)        (Lista teste 3)
+```
+
+<details>
+<summary><b>Etapa 1 — O computador não faz conta exata</b> · Atividades 01 e 02</summary>
+
+- **Truncar × arredondar:** truncar só apaga casas; arredondar olha o primeiro algarismo descartado e erra
+  no máximo meia unidade da última casa. Quando o descartado é exatamente 5, arredonda-se "para o par".
+- **Erro absoluto × relativo:** $E_a = |x - x_a|$ tem unidade; $E_r = E_a/|x|$ não tem e mostra o tamanho
+  real do erro. Um erro de 0,001 é enorme em 0,002 e desprezível em 1000.
+- **Propagação de erro:** na vazão de Hagen–Poiseuille, $Q \propto r^4$, então um erro relativo pequeno no
+  raio vira um erro **4 vezes maior** na vazão.
+- **Ponto flutuante:** `float32` e `float64` têm precisão e faixa limitadas (épsilon de máquina
+  $\approx 2{,}2\times10^{-16}$ no `float64`). Passou do máximo, é **overflow**.
+- **Estabilidade:** no esquema explícito da Atividade 02, o passo precisa respeitar
+  $\Delta t \le \Delta y^2/(2\nu)$. Um passo grande demais faz os erros crescerem até explodir.
+
+**Em uma frase:** todo resultado numérico vem com erro, e o trabalho é saber de onde ele vem e de que tamanho ele é.
+</details>
+
+<details>
+<summary><b>Etapa 2 — Achar raízes: f(x) = 0</b> · I Lista e Atividade 03</summary>
+
+- **Teorema do Valor Intermediário:** se $f$ é contínua e $f(a)\,f(b) < 0$, existe raiz em $(a, b)$.
+  Ele garante que existe, mas não quantas nem onde.
+- **Bisseção:** divide o intervalo ao meio a cada passo. É lenta, mas **sempre converge**, e dá para saber
+  antes quantas iterações são necessárias: $n > \log_2\big((b-a)/\varepsilon\big)$.
+- **Newton:** $x_{k+1} = x_k - f(x_k)/f'(x_k)$. É muito rápido (as casas corretas **dobram** a cada passo),
+  mas precisa da derivada e pode falhar, como no **ciclo 0 → 1 → 0** da Atividade 03.
+- **Secante:** troca a derivada por uma reta entre dois pontos; quase tão rápida quanto Newton.
+- **Método Babilônico:** $x_{k+1} = \tfrac12(x_k + S/x_k)$ é o Newton aplicado a $x^2 - S$.
+- **Critério de parada:** sempre um `tol` **e** um `max_iter`, para o programa nunca rodar para sempre.
+
+**Em uma frase:** existe uma troca entre garantia (bisseção) e velocidade (Newton).
+</details>
+
+<details>
+<summary><b>Etapa 3 — Sistemas lineares Ax = b</b> · Atividades 04 e 05</summary>
+
+- **Eliminação de Gauss:** zerar abaixo de cada pivô com $L_i \leftarrow L_i - m\,L_k$, $m = a_{ik}/a_{kk}$,
+  e depois resolver de baixo para cima (**substituição regressiva**).
+- **Pivô nulo:** sem trocar linhas, o algoritmo para. Por isso bibliotecas como `numpy.linalg.solve`
+  usam pivoteamento.
+- **Número de soluções:** comparando o posto de $A$ com o de $[A \mid b]$: solução única, infinitas ou nenhuma.
+- **Animar ajuda a entender:** ver a matriz sendo triangularizada (Manim) deixou claro o que cada operação faz.
+
+**Em uma frase:** um algoritmo direto e exato, a menos do arredondamento, mas que exige cuidado com os pivôs.
+</details>
+
+<details>
+<summary><b>Etapa 4 — Métodos iterativos</b> · Atividade 06 (Gauss–Seidel)</summary>
+
+- **Gauss–Seidel:** isola uma incógnita por equação e **usa na hora** os valores recém-calculados:
+  $x_i = \big(b_i - \sum_{j\ne i} a_{ij}x_j\big)/a_{ii}$.
+- **Convergência:** é garantida quando $A$ é **diagonalmente dominante** (o elemento da diagonal é maior que a
+  soma dos outros da linha).
+- **Erro em escala log:** uma reta descendo no gráfico do erro significa que cada iteração reduz o erro
+  pelo mesmo fator.
+
+**Em uma frase:** em vez de resolver de uma vez, chega-se na resposta aos poucos, e é preciso saber quando parar.
+</details>
+
+<details>
+<summary><b>Etapa 5 — Interpolação: preencher valores entre medições</b> · Atividades 07 e 08</summary>
+
+- **Unicidade:** por $n+1$ pontos com $x_i$ distintos passa **um único** polinômio de grau $\le n$.
+  Lagrange, Newton e `numpy` são só formas diferentes de escrevê-lo.
+- **Lagrange:** $P(x) = \sum y_i L_i(x)$, com cada $L_i$ valendo 1 no seu nó e 0 nos outros.
+- **Newton (diferenças divididas):** reaproveita as contas quando entra um ponto novo, e a diferença entre
+  graus vizinhos serve como **estimativa** do erro.
+- **Erro:** $f(x) - P_n(x) = \dfrac{f^{(n+1)}(\xi)}{(n+1)!}\prod (x - x_i)$ depende da função **e** dos nós.
+- **Cuidado com grau alto:** com muitos nós igualmente espaçados, o polinômio oscila nas pontas (**fenômeno de Runge**).
+  Interpolar ≠ extrapolar, e para dados com ruído a **regressão** costuma ser melhor.
+
+**Em uma frase:** passar pelos pontos não garante representar bem a função entre eles.
+</details>
+
+<details>
+<summary><b>Etapa 6 — Integração numérica</b> · Lista para o teste 3 (resolvida à mão)</summary>
+
+- **Ideia:** trocar $f$ por polinômios simples em cada pedaço e integrar esses polinômios.
+- **Ponto médio e trapézios:** o erro cai como $h^2$ (com metade do passo, o erro fica ~4 vezes menor).
+- **Simpson 1/3:** usa parábolas, precisa de $n$ **par** e é exato até para polinômios de grau 3.
+- **Unidades importam:** a integral de uma concentração (mg/L) vezes uma vazão (L/min) no tempo (min) dá uma **massa** (mg).
+
+**Em uma frase:** integrar numericamente é interpolar e somar áreas.
+</details>
+
+<details>
+<summary><b>Ferramentas que aprendi pelo caminho</b></summary>
+
+- **Python** com `numpy` (vetores, matrizes, polinômios), `matplotlib` (gráficos, escala log) e `pandas` (tabelas).
+- **Google Colab** para rodar e compartilhar notebooks, e **GitHub** para organizar e versionar tudo.
+- **Animações:** `FuncAnimation` + `PillowWriter` para GIFs e **Manim** para a eliminação de Gauss.
+- **Conferir sempre:** comparar com a conta à mão e com uma biblioteca (`numpy.linalg.solve`, `Polynomial.fit`).
+</details>
+
+### O que eu levo da disciplina
+
+1. **O computador erra, mas o erro pode ser medido e controlado.** Erro absoluto, relativo, épsilon de máquina, tolerância.
+2. **Rápido nem sempre é melhor que garantido.** Newton × bisseção, Simpson × trapézios: cada método tem seu custo e sua garantia.
+3. **Todo método iterativo precisa de critério de parada** e de um limite de iterações.
+4. **O tamanho do passo importa.** Passo grande demais destrói a solução (Atividade 02 e a simulação dos três corpos).
+5. **Ver antes de confiar.** Gráficos e GIFs mostraram coisas que a tabela de números escondia: o ciclo do Newton,
+   as oscilações de Runge, o caos dos três corpos.
+
+## 2. Como usar este repositório (Colab)
 
 Todos os notebooks rodam no **Google Colab**, sem instalar nada: clique no selo
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](#4-atividades) de qualquer atividade.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](#5-atividades) de qualquer atividade.
 
 <p align="center"><img src="assets/gifs/colab_guia.gif" width="640" alt="Guia em 5 passos: abrir no Colab, executar tudo, alterar parâmetros e salvar"></p>
 
@@ -40,9 +155,9 @@ Todos os notebooks rodam no **Google Colab**, sem instalar nada: clique no selo
 | 5 | Para guardar suas alterações: **Arquivo → Salvar uma cópia no Drive**. |
 
 Para rodar localmente: `pip install numpy matplotlib pandas pillow jupyter` e `jupyter notebook`.
-A Atividade 05 também usa [Manim](https://www.manim.community/) (o próprio notebook instala).
+A Atividade 04 também usa [Manim](https://www.manim.community/) (o próprio notebook instala).
 
-## 2. Stencil — comandos básicos em Python
+## 3. Stencil — comandos básicos em Python
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/stencil/stencil_comandos_basicos_python.ipynb)
 &nbsp;[`stencil/stencil_comandos_basicos_python.ipynb`](stencil/stencil_comandos_basicos_python.ipynb)
@@ -56,7 +171,7 @@ variáveis e `print` formatado · operadores e `math` · listas/tuplas/dicionár
 **Pandas** (tabelas de iterações) · **GIFs** com `FuncAnimation` · bisseção completa em poucas linhas ·
 erros comuns e atalhos do Colab.
 
-## 3. Minha literatura matemática
+## 4. Minha literatura matemática
 
 📖 [`literatura/README.md`](literatura/README.md) — ***O Problema dos Três Corpos*, de Liu Cixin**
 
@@ -71,7 +186,7 @@ numericamente (**Euler × RK4**, escolha do passo $h$). Além disso, é **caóti
 Python, cada ganho de 1000× na precisão inicial rende só ~5 a 8 unidades de tempo de previsão.
 O texto liga o livro aos erros de arredondamento, à estabilidade e aos métodos iterativos vistos no curso.
 
-## 4. Atividades
+## 5. Atividades
 
 Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos nomes dos links entregues no Classroom**.
 
@@ -86,7 +201,7 @@ Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos
 | 07 | Polinômio de Lagrange | **Polinômio de Lagrange** | Funções-base, exemplo à mão ($\ln 3$), implementação, GIF do polinômio sendo montado, erro de interpolação, unicidade | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/polinomio_de_lagrange.ipynb) [`polinomio_de_lagrange.ipynb`](polinomio_de_lagrange.ipynb) |
 | 08 | Erro interpolação | **Interpolação polinomial** | Atividade guiada: nós e grau, validação, comparação de ferramentas, sensibilidade a uma medição, Runge, interpolação × regressão | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/niclohan/CalculoNumerico/blob/main/Interpolacao_Polinomial_Nichollas_Lohan.ipynb) [`Interpolacao_Polinomial_Nichollas_Lohan.ipynb`](Interpolacao_Polinomial_Nichollas_Lohan.ipynb) |
 
-## 5. Galeria: o curso em GIFs
+## 6. Galeria: o curso em GIFs
 
 | | |
 |:-:|:-:|
@@ -99,7 +214,7 @@ Em ordem cronológica. Os arquivos ficam na raiz do repositório com os **mesmos
 Os GIFs das atividades 01, 03 e 07 foram gerados dentro dos próprios notebooks; os demais por
 [`assets/gerar_gifs.py`](assets/gerar_gifs.py) (`python assets/gerar_gifs.py`).
 
-## 6. Estrutura de pastas
+## 7. Estrutura de pastas
 
 ```
 CalculoNumerico/
