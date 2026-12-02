@@ -9,14 +9,38 @@
 
 ## O trecho escolhido
 
-<!-- Para um trecho maior: copie do capítulo 17 a demonstração das portas lógicas com os soldados
-     e cole aqui no lugar da frase abaixo, mantendo o formato de citação (>). -->
+<!-- COLE AQUI o trecho do capítulo 16 (fala de Wei Cheng): do parágrafo em que ele imagina a primeira
+     esfera no "vazio" até o parágrafo do método Monte Carlo / algoritmo evolucionário.
+     Mantenha o ">" no começo de cada parágrafo para continuar no formato de citação. -->
+
+> *[trecho do capítulo 16]*
+>
+> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 16: "O problema dos três corpos".
+
+**Contexto.** O matemático Wei Cheng conta a Wang Miao como ficou obcecado pelo problema. Sem conseguir
+dormir num templo, ele tenta "encher a mente de vazio" e vai montando universos imaginários, um corpo de cada vez.
+
+**Lendo o trecho com os olhos do Cálculo Numérico:**
+
+| No livro | Na matemática |
+|---|---|
+| **Uma esfera** sozinha no espaço: nada age sobre ela, fica parada para sempre | Sem forças, $\ddot{\mathbf r} = 0$: movimento trivial |
+| **Duas esferas**: se têm movimento inicial, giram uma em volta da outra e "se estabilizam" | Problema de dois corpos: tem **solução fechada** (órbitas de Kepler), é periódico e previsível. (Se começam paradas, na verdade elas **colidem**: a atração não deixa as duas imóveis.) |
+| **Três esferas**: uma "dança sem padrões nem repetições", uma chuva de equações | Problema de três corpos: **sem fórmula geral**, comportamento **caótico** (lado direito do GIF) |
+| Poincaré "só provou" a dependência sensível das condições iniciais e que não dá para resolver "por integrais" | É isso mesmo: não há integrais primeiras suficientes (Bruns, Poincaré). A nota do autor no livro cita a série de **Sundman**, que converge devagar demais para servir |
+| O método **Monte Carlo** e a "força bruta" que usa **quantidade para obter qualidade** | A ideia central de todo método numérico: trocar a fórmula exata por **muitas contas simples** |
+| O "algoritmo evolucionário" que prevê o **momento seguinte** a partir do atual | Na prática, isso é um **passo de tempo** $h$ de um integrador como Euler ou RK4 (Seção 2), muito mais barato que um algoritmo evolucionário |
+
+O personagem acerta o diagnóstico (caos, só resta computar) e erra no otimismo: a seção 2 mostra que
+nem computação infinita escapa da sensibilidade às condições iniciais.
+
+### Outro momento: o computador humano (cap. 17)
 
 > *"Pelas ordens do grande imperador, liguem o computador!"*
 >
-> — LIU, Cixin. *O Problema dos Três Corpos*. Trad. Leonardo Alves. Rio de Janeiro: Suma, 2016. Cap. 17: "Três corpos: Newton, Von Neumann, o primeiro imperador e sizígia".
+> — LIU, Cixin. *O Problema dos Três Corpos*. Cap. 17: "Três corpos: Newton, Von Neumann, o primeiro imperador e sizígia".
 
-**Onde está:** capítulo 17, uma das rodadas do jogo *Três Corpos*. Nele:
+No capítulo 17, uma das rodadas do jogo *Três Corpos*:
 
 1. **Newton** acha que, com o cálculo que acabou de inventar, prever os três sóis vai ser fácil;
    **von Neumann** desconfia, porque as contas são grandes demais para fazer à mão.
